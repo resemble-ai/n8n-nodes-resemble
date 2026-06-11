@@ -1,0 +1,61 @@
+{
+	"name": "n8n-nodes-resemble",
+	"version": "0.1.0",
+	"description": "n8n community node for Resemble AI — deepfake detection, media intelligence, and invisible watermarking",
+	"keywords": [
+		"n8n-community-node-package",
+		"resemble",
+		"resemble-ai",
+		"deepfake",
+		"deepfake-detection",
+		"media-intelligence",
+		"watermark",
+		"ai-detection"
+	],
+	"license": "MIT",
+	"homepage": "https://github.com/resemble-ai/n8n-nodes-resemble",
+	"author": {
+		"name": "Resemble AI",
+		"email": "team@resemble.ai"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/resemble-ai/n8n-nodes-resemble.git"
+	},
+	"engines": {
+		"node": ">=20.15"
+	},
+	"main": "index.js",
+	"scripts": {
+		"build": "tsc && gulp build:icons",
+		"dev": "tsc --watch",
+		"format": "prettier nodes credentials --write",
+		"lint": "eslint nodes credentials package.json",
+		"lintfix": "eslint nodes credentials package.json --fix",
+		"prepublishOnly": "npm run build && npm run lint"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"credentials": [
+			"dist/credentials/ResembleApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Resemble/Resemble.node.js"
+		]
+	},
+	"devDependencies": {
+		"@typescript-eslint/parser": "^8.0.0",
+		"eslint": "^8.57.0",
+		"eslint-plugin-n8n-nodes-base": "^1.16.3",
+		"gulp": "^5.0.0",
+		"n8n-workflow": "^1.70.0",
+		"prettier": "^3.3.3",
+		"typescript": "^5.5.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
